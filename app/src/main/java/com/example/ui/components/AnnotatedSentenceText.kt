@@ -15,14 +15,10 @@ import androidx.compose.ui.unit.TextUnit
 import androidx.compose.ui.unit.sp
 import com.example.data.SegmentJson
 import com.example.ui.theme.EditorialSerifFamily
-import com.example.ui.theme.InkPrimary
+import com.example.ui.theme.LocalBailianColors
 
 private const val GRAMMAR_ANNOTATION_TAG = "GRAMMAR_ID"
 
-/**
- * Renders editorial serif English text with crisp underlined grammar highlights.
- * Supports read-only preview on the carousel card and interactive tap-to-explain inside the lesson detail.
- */
 @Suppress("DEPRECATION")
 @Composable
 fun AnnotatedSentenceText(
@@ -35,6 +31,7 @@ fun AnnotatedSentenceText(
     onGrammarClick: ((String) -> Unit)? = null,
     modifier: Modifier = Modifier
 ) {
+    val extended = LocalBailianColors.current
     val annotated = remember(segments, accentColor, selectedGrammarId) {
         buildAnnotatedString {
             segments.forEach { segment ->
@@ -64,7 +61,7 @@ fun AnnotatedSentenceText(
         fontFamily = EditorialSerifFamily,
         fontSize = fontSize,
         lineHeight = lineHeight,
-        color = InkPrimary
+        color = extended.inkPrimary
     )
 
     if (interactive && onGrammarClick != null) {

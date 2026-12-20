@@ -10,8 +10,10 @@ import androidx.compose.animation.core.infiniteRepeatable
 import androidx.compose.animation.core.rememberInfiniteTransition
 import androidx.compose.animation.core.tween
 import androidx.compose.foundation.Canvas
+import androidx.compose.foundation.background
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.fillMaxSize
+import androidx.compose.material3.MaterialTheme
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.remember
@@ -22,43 +24,80 @@ import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.graphics.ShaderBrush
 import androidx.compose.ui.graphics.lerp
 import androidx.compose.ui.graphics.toArgb
+import com.example.ui.theme.LocalBailianColors
 import kotlin.math.cos
 import kotlin.math.sin
 
 /**
- * Muted ambient mesh background inspired by `leset0ng/hyperos-bg` (OS3 4-point drifting smoothstep
- * field + Perlin noise modulation). Uses restrained, low-luminance retro tones derived from the
- * active collection card so the background shifts gracefully without overpowering foreground cards.
+ * Flowing ambient mesh background inspired by `leset0ng/hyperos-bg` (OS3 4-point drifting smoothstep
+ * field + Perlin noise modulation). Adapts cleanly across Light, Dark, Pure-Black OLED, and
+ * Global Monochrome themes while keeping the multi-point flow distinctly alive.
  */
 @Composable
 fun HyperOsAmbientBackground(
     accentColor: Color,
     modifier: Modifier = Modifier
 ) {
-    // Shift slowly and calmly when swiping between collection cards
+    val extended = LocalBailianColors.current
+    val resolvedTarget = if (extended.isMonochrome) extended.monoAccent else accentColor
+
+    if (extended.isPureBlack) {
+        Box(
+            modifier = modifier
+                .fillMaxSize()
+                .background(Color.Black)
+        )
+        return
+    }
+
     val animatedAccent by animateColorAsState(
-        targetValue = accentColor,
-        animationSpec = tween(durationMillis = 720),
+        targetValue = resolvedTarget,
+        animationSpec = tween(durationMillis = 680),
         label = "ambient_accent"
     )
 
-    // Restrained retro tones: blend card hue into muted parchment / slate paper so it never glares
-    val basePaper = Color(0xFFDDE1E4)
-    val warmStone = Color(0xFFE6E3DC)
-    val coolSlate = Color(0xFFC8CFD6)
-    val deepShadow = Color(0xFF9AA6B2)
+    val themeBg = MaterialTheme.colorScheme.background
+    val themeContainer = MaterialTheme.colorScheme.primaryContainer
+    val themeSecondary = MaterialTheme.colorScheme.secondaryContainer
+    val themeTertiary = MaterialTheme.colorScheme.tertiaryContainer
 
-    val color0 = remember(animatedAccent) { lerp(warmStone, animatedAccent, 0.16f) }
-    val color1 = remember(animatedAccent) { lerp(basePaper, animatedAccent, 0.28f) }
-    val color2 = remember(animatedAccent) { lerp(coolSlate, animatedAccent, 0.22f) }
-    val color3 = remember(animatedAccent) { lerp(deepShadow, animatedAccent, 0.30f) }
+    val color0: Color
+    val color1: Color
+    val color2: Color
+    val color3: Color
+
+    if (extended.isDark) {
+        val baseDark = lerp(Color(0xFF0F131D), themeBg, 0.55f)
+        color0 = remember(animatedAccent, baseDark, themeContainer) {
+            lerp(lerp(baseDark, themeContainer, 0.55f), animatedAccent, 0.24f)
+        }
+        color1 = remember(animatedAccent, baseDark, themeSecondary) {
+            lerp(lerp(baseDark, themeSecondary, 0.45f), animatedAccent, 0.16f)
+        }
+        color2 = remember(baseDark) {
+            lerp(baseDark, Color(0xFF0A0D14), 0.45f)
+        }
+        color3 = remember(animatedAccent, baseDark, themeTertiary) {
+            lerp(lerp(baseDark, themeTertiary, 0.50f), animatedAccent, 0.28f)
+        }
+    } else {
+        val warmParchment = lerp(Color(0xFFECE9E2), themeContainer, 0.42f)
+        val skyMist = lerp(Color(0xFFDDE6F5), themeSecondary, 0.45f)
+        val mineralSlate = lerp(Color(0xFFCBD4E2), themeBg, 0.40f)
+        val deepInkTint = lerp(Color(0xFF9AA9C0), themeTertiary, 0.35f)
+
+        color0 = remember(animatedAccent, warmParchment) { lerp(warmParchment, animatedAccent, 0.24f) }
+        color1 = remember(animatedAccent, skyMist) { lerp(skyMist, animatedAccent, 0.34f) }
+        color2 = remember(animatedAccent, mineralSlate) { lerp(mineralSlate, animatedAccent, 0.22f) }
+        color3 = remember(animatedAccent, deepInkTint) { lerp(deepInkTint, animatedAccent, 0.36f) }
+    }
 
     val infiniteTransition = rememberInfiniteTransition(label = "hyperos_ambient_time")
     val animTime by infiniteTransition.animateFloat(
         initialValue = 0f,
         targetValue = 6.2831855f,
         animationSpec = infiniteRepeatable(
-            animation = tween(durationMillis = 28000, easing = LinearEasing),
+            animation = tween(durationMillis = 13500, easing = LinearEasing),
             repeatMode = RepeatMode.Restart
         ),
         label = "ambient_phase"
@@ -81,7 +120,7 @@ fun HyperOsAmbientBackground(
             }
         }
     } else {
-        // Soft multi-point Canvas fallback for Android 12 and below
+        // Multi-point flowing Canvas fallback for Android 12 and below
         Box(modifier = modifier.fillMaxSize()) {
             Canvas(modifier = Modifier.fillMaxSize()) {
                 val w = size.width
@@ -89,49 +128,49 @@ fun HyperOsAmbientBackground(
                 drawRect(color = color2)
 
                 val p0 = Offset(
-                    x = w * (0.20f + 0.08f * sin(animTime)),
-                    y = h * (0.18f + 0.06f * cos(animTime))
+                    x = w * (0.22f + 0.16f * sin(animTime)),
+                    y = h * (0.20f + 0.14f * cos(animTime))
                 )
                 val p1 = Offset(
-                    x = w * (0.82f + 0.07f * cos(animTime * 0.8f)),
-                    y = h * (0.28f + 0.08f * sin(animTime * 0.8f))
+                    x = w * (0.80f + 0.14f * cos(animTime * 0.85f)),
+                    y = h * (0.30f + 0.16f * sin(animTime * 0.85f))
                 )
                 val p2 = Offset(
-                    x = w * (0.26f + 0.09f * cos(animTime * 0.9f)),
-                    y = h * (0.76f + 0.06f * sin(animTime * 0.9f))
+                    x = w * (0.24f + 0.16f * cos(animTime * 0.92f)),
+                    y = h * (0.76f + 0.14f * sin(animTime * 0.92f))
                 )
                 val p3 = Offset(
-                    x = w * (0.78f + 0.08f * sin(animTime * 0.7f)),
-                    y = h * (0.82f + 0.07f * cos(animTime * 0.7f))
+                    x = w * (0.78f + 0.15f * sin(animTime * 0.78f)),
+                    y = h * (0.80f + 0.15f * cos(animTime * 0.78f))
                 )
 
                 val maxDim = maxOf(w, h)
                 drawRect(
                     brush = Brush.radialGradient(
-                        colors = listOf(color0.copy(alpha = 0.92f), Color.Transparent),
+                        colors = listOf(color0.copy(alpha = 0.94f), Color.Transparent),
                         center = p0,
                         radius = maxDim * 0.82f
                     )
                 )
                 drawRect(
                     brush = Brush.radialGradient(
-                        colors = listOf(color1.copy(alpha = 0.84f), Color.Transparent),
+                        colors = listOf(color1.copy(alpha = 0.88f), Color.Transparent),
                         center = p1,
-                        radius = maxDim * 0.76f
+                        radius = maxDim * 0.78f
                     )
                 )
                 drawRect(
                     brush = Brush.radialGradient(
-                        colors = listOf(color3.copy(alpha = 0.56f), Color.Transparent),
+                        colors = listOf(color3.copy(alpha = 0.72f), Color.Transparent),
                         center = p2,
                         radius = maxDim * 0.78f
                     )
                 )
                 drawRect(
                     brush = Brush.radialGradient(
-                        colors = listOf(color0.copy(alpha = 0.72f), Color.Transparent),
+                        colors = listOf(color0.copy(alpha = 0.76f), Color.Transparent),
                         center = p3,
-                        radius = maxDim * 0.72f
+                        radius = maxDim * 0.74f
                     )
                 )
             }
@@ -170,13 +209,13 @@ float gradientNoise(float2 uv) {
 
 half4 main(float2 fragCoord) {
     float2 uv = fragCoord / max(uResolution, float2(1.0, 1.0));
-    float driftX = sin(uAnimTime) * 0.085;
-    float driftY = cos(uAnimTime) * 0.075;
+    float driftX = sin(uAnimTime) * 0.165;
+    float driftY = cos(uAnimTime) * 0.145;
 
-    float2 p0 = float2(0.18 + driftX, 0.16 + driftY * 0.8);
-    float2 p1 = float2(0.84 - driftY * 0.9, 0.24 + driftX * 0.9);
-    float2 p2 = float2(0.22 - driftY * 0.7, 0.78 - driftX * 0.8);
-    float2 p3 = float2(0.80 + driftX * 0.7, 0.84 - driftY * 0.9);
+    float2 p0 = float2(0.20 + driftX, 0.18 + driftY * 0.85);
+    float2 p1 = float2(0.82 - driftY * 0.95, 0.28 + driftX * 0.95);
+    float2 p2 = float2(0.22 - driftY * 0.80, 0.76 - driftX * 0.85);
+    float2 p3 = float2(0.80 + driftX * 0.85, 0.82 - driftY * 0.90);
 
     float4 col = float4(uColor2.rgb, 1.0);
     float d0 = distance(uv, p0);
@@ -186,17 +225,17 @@ half4 main(float2 fragCoord) {
 
     col.rgb = mix(col.rgb, uColor0.rgb, smoothstep(0.95, 0.0, d0));
     col.rgb = mix(col.rgb, uColor1.rgb, smoothstep(0.90, 0.0, d1));
-    col.rgb = mix(col.rgb, uColor3.rgb, smoothstep(0.86, 0.0, d2) * 0.72);
-    col.rgb = mix(col.rgb, uColor0.rgb, smoothstep(0.82, 0.0, d3) * 0.58);
+    col.rgb = mix(col.rgb, uColor3.rgb, smoothstep(0.86, 0.0, d2) * 0.80);
+    col.rgb = mix(col.rgb, uColor0.rgb, smoothstep(0.82, 0.0, d3) * 0.64);
 
-    // Subtle organic grain & restrained retro tone attenuation
-    float n = perlin(uv * 3.0 + float2(-uAnimTime * 0.25, -uAnimTime * 0.25));
-    float subtleLight = smoothstep(0.0, 1.0, n) * 0.028;
+    // Subtle flowing Perlin light ripple
+    float n = perlin(uv * 3.2 + float2(-uAnimTime * 0.45, -uAnimTime * 0.35));
+    float subtleLight = smoothstep(0.0, 1.0, n) * 0.045;
     col.rgb += subtleLight;
 
-    // Gentle vignette so center white card stands out cleanly without bright glare
+    // Gentle vignette so center cards stand out crisply
     float vignette = smoothstep(0.32, 1.08, distance(uv, float2(0.5, 0.48)));
-    col.rgb *= (1.0 - vignette * 0.085);
+    col.rgb *= (1.0 - vignette * 0.09);
 
     // Anti-banding dither
     col.rgb += (1.0 / 255.0) * gradientNoise(fragCoord) - (0.5 / 255.0);

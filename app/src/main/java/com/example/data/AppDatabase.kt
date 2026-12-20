@@ -16,6 +16,9 @@ interface CourseDao {
     @Query("SELECT * FROM courses ORDER BY importedAt ASC")
     fun observeCourses(): Flow<List<CourseEntity>>
 
+    @Query("SELECT * FROM courses ORDER BY importedAt ASC")
+    suspend fun getCoursesOnce(): List<CourseEntity>
+
     @Query("SELECT * FROM units ORDER BY courseId ASC, orderIndex ASC")
     fun observeAllUnits(): Flow<List<UnitEntity>>
 
@@ -46,6 +49,9 @@ interface CourseDao {
     @Query("UPDATE units SET isCompleted = :completed WHERE courseId = :courseId AND id = :unitId")
     suspend fun updateCompleted(courseId: String, unitId: String, completed: Boolean)
 
+    @Query("UPDATE units SET isReviewed = :reviewed WHERE courseId = :courseId AND id = :unitId")
+    suspend fun updateReviewed(courseId: String, unitId: String, reviewed: Boolean)
+
     @Query("UPDATE units SET isBookmarked = :bookmarked WHERE courseId = :courseId AND id = :unitId")
     suspend fun updateBookmarked(courseId: String, unitId: String, bookmarked: Boolean)
 
@@ -66,6 +72,7 @@ interface CourseDao {
             if (old != null) {
                 unit.copy(
                     isCompleted = old.isCompleted,
+                    isReviewed = old.isReviewed,
                     isBookmarked = old.isBookmarked,
                     userNote = old.userNote,
                     bestQuizScore = old.bestQuizScore
@@ -82,7 +89,7 @@ interface CourseDao {
 
 @Database(
     entities = [CourseEntity::class, UnitEntity::class],
-    version = 2,
+    version = 3,
     exportSchema = false
 )
 abstract class AppDatabase : RoomDatabase() {
@@ -98,13 +105,19 @@ abstract class AppDatabase : RoomDatabase() {
             }
         }
 
+        private val MIGRATION_2_3 = object : androidx.room.migration.Migration(2, 3) {
+            override fun migrate(db: androidx.sqlite.db.SupportSQLiteDatabase) {
+                db.execSQL("ALTER TABLE units ADD COLUMN isReviewed INTEGER NOT NULL DEFAULT 0")
+            }
+        }
+
         fun getInstance(context: Context): AppDatabase {
             return INSTANCE ?: synchronized(this) {
                 INSTANCE ?: Room.databaseBuilder(
                     context.applicationContext,
                     AppDatabase::class.java,
                     "bailian_db"
-                ).addMigrations(MIGRATION_1_2).build().also { INSTANCE = it }
+                ).addMigrations(MIGRATION_1_2, MIGRATION_2_3).build().also { INSTANCE = it }
             }
         }
     }

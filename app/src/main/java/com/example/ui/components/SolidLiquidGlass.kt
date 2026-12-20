@@ -35,8 +35,7 @@ import androidx.compose.ui.unit.DpOffset
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.util.fastCoerceAtMost
 import androidx.compose.ui.util.lerp
-import com.example.ui.theme.CardWhite
-import com.example.ui.theme.HairlineDivider
+import com.example.ui.theme.LocalBailianColors
 import com.kyant.backdrop.Backdrop
 import com.kyant.backdrop.backdrops.emptyBackdrop
 import com.kyant.backdrop.drawBackdrop
@@ -91,22 +90,19 @@ class SolidLiquidPhysics(private val scope: CoroutineScope) {
     }
 }
 
-/**
- * Applies `io.github.kyant0:backdrop`'s `drawBackdrop` modifier with an **opaque solid** surface
- * (no translucent glass blur/bleed-through), pairing Kyant0's liquid-glass spring deformation with
- * a restrained solid retro card finish.
- */
 @Composable
 fun Modifier.solidLiquidBackdrop(
     backdrop: Backdrop = emptyBackdrop(),
     shape: Shape,
-    surfaceColor: Color = CardWhite,
-    borderColor: Color = HairlineDivider.copy(alpha = 0.8f),
+    surfaceColor: Color = LocalBailianColors.current.cardSurface,
+    borderColor: Color = LocalBailianColors.current.hairlineDivider.copy(alpha = 0.8f),
     shadowElevation: Dp = 6.dp,
     physics: SolidLiquidPhysics? = null,
     stretchAmountDp: Float = 3.5f
 ): Modifier {
     val activePhysics = physics
+    val extended = LocalBailianColors.current
+    val highlightOverlay = if (extended.isDark) Color.White else Color(0xFF0F172A)
     return this.drawBackdrop(
         backdrop = backdrop,
         shape = { shape },
@@ -116,7 +112,7 @@ fun Modifier.solidLiquidBackdrop(
             Shadow(
                 radius = shadowElevation * 2.2f,
                 offset = DpOffset(0.dp, shadowElevation * 0.45f),
-                color = Color(0x1E0F172A)
+                color = if (extended.isDark) Color(0x36000000) else Color(0x1E0F172A)
             )
         },
         layerBlock = if (activePhysics != null) {
@@ -142,17 +138,11 @@ fun Modifier.solidLiquidBackdrop(
             null
         },
         onDrawSurface = {
-            // Solid opaque fill (zero glass transparency)
             drawRect(color = surfaceColor)
             if (borderColor.alpha > 0f) {
-                val stroke = 1.dp.toPx()
-                // Crisp subtle perimeter sheen via thin inset tint on press
                 val progress = activePhysics?.pressProgress ?: 0f
                 if (progress > 0.01f) {
-                    drawRect(color = Color(0xFF0F172A).copy(alpha = 0.035f * progress))
-                }
-                if (stroke > 0f) {
-                    // Handled cleanly by shadow + solid contrast; avoid sharp double-stroke
+                    drawRect(color = highlightOverlay.copy(alpha = 0.05f * progress))
                 }
             }
         }
@@ -166,7 +156,7 @@ fun SolidLiquidCircleButton(
     testTag: String,
     modifier: Modifier = Modifier,
     backdrop: Backdrop = emptyBackdrop(),
-    surfaceColor: Color = CardWhite,
+    surfaceColor: Color = LocalBailianColors.current.cardSurface,
     buttonSize: Dp = 48.dp,
     content: @Composable BoxScope.() -> Unit
 ) {
@@ -203,7 +193,7 @@ fun SolidLiquidPillButton(
     onClick: () -> Unit,
     modifier: Modifier = Modifier,
     backdrop: Backdrop = emptyBackdrop(),
-    surfaceColor: Color = CardWhite,
+    surfaceColor: Color = LocalBailianColors.current.cardSurface,
     horizontalPadding: Dp = 16.dp,
     testTag: String? = null,
     content: @Composable RowScope.() -> Unit
@@ -242,7 +232,7 @@ fun SolidLiquidSurface(
     modifier: Modifier = Modifier,
     backdrop: Backdrop = emptyBackdrop(),
     shape: Shape = RoundedCornerShape(20.dp),
-    surfaceColor: Color = CardWhite,
+    surfaceColor: Color = LocalBailianColors.current.cardSurface,
     shadowElevation: Dp = 2.dp,
     onClick: (() -> Unit)? = null,
     testTag: String? = null,

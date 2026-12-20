@@ -22,7 +22,6 @@ import androidx.compose.foundation.layout.Spacer
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.height
-import androidx.compose.foundation.layout.navigationBarsPadding
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.layout.statusBarsPadding
@@ -34,13 +33,12 @@ import androidx.compose.foundation.rememberScrollState
 import androidx.compose.foundation.shape.CircleShape
 import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.material.icons.Icons
-import androidx.compose.material.icons.automirrored.filled.ArrowForward
-import androidx.compose.material.icons.automirrored.outlined.LibraryBooks
-import androidx.compose.material.icons.filled.CheckCircle
-import androidx.compose.material.icons.filled.MenuBook
-import androidx.compose.material.icons.outlined.Bookmarks
-import androidx.compose.material.icons.outlined.Settings
+import androidx.compose.material.icons.automirrored.rounded.LibraryBooks
 import androidx.compose.material.icons.rounded.BookmarkBorder
+import androidx.compose.material.icons.rounded.Bookmarks
+import androidx.compose.material.icons.rounded.CheckCircle
+import androidx.compose.material.icons.rounded.MenuBook
+import androidx.compose.material.icons.rounded.Settings
 import androidx.compose.material3.Icon
 import androidx.compose.material3.LinearProgressIndicator
 import androidx.compose.material3.MaterialTheme
@@ -76,15 +74,10 @@ import com.example.data.CourseOverview
 import com.example.data.UnitItem
 import com.example.ui.components.HyperOsAmbientBackground
 import com.example.ui.components.SolidLiquidPillButton
+import com.example.ui.i18n.LocalAppStrings
 import com.example.ui.theme.ActionBlue
-import com.example.ui.theme.ActionBlueSoft
-import com.example.ui.theme.CardWhite
 import com.example.ui.theme.EditorialSerifFamily
-import com.example.ui.theme.HairlineDivider
-import com.example.ui.theme.InkPrimary
-import com.example.ui.theme.InkSecondary
-import com.example.ui.theme.InkTertiary
-import com.example.ui.theme.SuccessGreen
+import com.example.ui.theme.LocalBailianColors
 import com.example.ui.theme.parseAccentColor
 import com.kyant.backdrop.backdrops.layerBackdrop
 import com.kyant.backdrop.backdrops.rememberLayerBackdrop
@@ -104,7 +97,7 @@ fun CourseDeckScreen(
     onCollectionSelected: (String) -> Unit,
     onOpenCourseSheet: () -> Unit,
     onOpenSavedScreen: () -> Unit,
-    onOpenSettingsSheet: () -> Unit,
+    onOpenSettings: () -> Unit,
     onEnterCollection: (CourseOverview) -> Unit,
     modifier: Modifier = Modifier
 ) {
@@ -136,11 +129,18 @@ fun CourseDeckScreen(
             }
     }
 
+    val strings = LocalAppStrings.current
+    val extended = LocalBailianColors.current
+    val monetPrimary = MaterialTheme.colorScheme.primary
     val safeCurrentIdx = if (courses.isEmpty()) 0 else pagerState.currentPage.coerceIn(0, courses.lastIndex)
     val activeCourse = courses.getOrNull(safeCurrentIdx)
     val activeUnits = activeCourse?.let { unitsByCourse[it.entity.id].orEmpty() }.orEmpty()
-    val rawActiveAccent = remember(activeCourse?.entity?.id, activeUnits.firstOrNull()?.accentHex) {
-        if (activeCourse != null) collectionAccent(activeCourse, activeUnits) else ActionBlue
+    val rawActiveAccent = remember(activeCourse?.entity?.id, activeUnits.firstOrNull()?.accentHex, monetPrimary, extended.isMonochrome) {
+        when {
+            extended.isMonochrome -> extended.monoAccent
+            activeCourse != null -> collectionAccent(activeCourse, activeUnits, fallbackPrimary = monetPrimary)
+            else -> monetPrimary
+        }
     }
     val animatedActiveAccent by animateColorAsState(
         targetValue = rawActiveAccent,
@@ -151,9 +151,8 @@ fun CourseDeckScreen(
     val layerBackdrop = rememberLayerBackdrop()
 
     Box(modifier = modifier.fillMaxSize()) {
-        // Muted hyperos-bg ambient mesh background captured by layerBackdrop for Kyant0 liquid glass buttons
         HyperOsAmbientBackground(
-            accentColor = rawActiveAccent,
+            accentColor = animatedActiveAccent,
             modifier = Modifier
                 .fillMaxSize()
                 .layerBackdrop(layerBackdrop)
@@ -163,10 +162,10 @@ fun CourseDeckScreen(
             modifier = Modifier
                 .fillMaxSize()
                 .statusBarsPadding()
-                .navigationBarsPadding(),
+                .padding(bottom = 92.dp),
             horizontalAlignment = Alignment.CenterHorizontally
         ) {
-            // Top bar with opaque solid Kyant0 liquid-glass spring motion buttons
+            // Top bar with solid Kyant0 liquid-glass spring motion buttons and rounded icons
             Row(
                 modifier = Modifier
                     .fillMaxWidth()
@@ -181,9 +180,9 @@ fun CourseDeckScreen(
                     backdrop = layerBackdrop
                 ) {
                     Icon(
-                        imageVector = Icons.AutoMirrored.Outlined.LibraryBooks,
+                        imageVector = Icons.AutoMirrored.Rounded.LibraryBooks,
                         contentDescription = null,
-                        tint = InkPrimary,
+                        tint = extended.inkPrimary,
                         modifier = Modifier.size(21.dp)
                     )
                 }
@@ -193,20 +192,20 @@ fun CourseDeckScreen(
                 SolidLiquidPillButton(
                     onClick = onOpenCourseSheet,
                     backdrop = layerBackdrop,
-                    surfaceColor = CardWhite,
-                    horizontalPadding = 16.dp,
+                    surfaceColor = extended.cardSurface,
+                    horizontalPadding = 18.dp,
                     testTag = "course_switcher_pill"
                 ) {
                     Text(
-                        text = "百练",
+                        text = strings.appName,
                         style = MaterialTheme.typography.titleMedium,
-                        color = InkPrimary,
+                        color = extended.inkPrimary,
                         fontWeight = FontWeight.ExtraBold
                     )
                     Text(
-                        text = "${courses.size} 套",
+                        text = "${courses.size} ${strings.coursesUnitSuffix}",
                         style = MaterialTheme.typography.labelMedium,
-                        color = InkSecondary
+                        color = extended.inkSecondary
                     )
                 }
 
@@ -215,14 +214,14 @@ fun CourseDeckScreen(
                 Box {
                     FloatingCircleButton(
                         onClick = onOpenSavedScreen,
-                        contentDescription = stringResource(R.string.cd_saved_notes),
+                        contentDescription = strings.savedAndNotesTitle,
                         testTag = "saved_notes_button",
                         backdrop = layerBackdrop
                     ) {
                         Icon(
-                            imageVector = Icons.Outlined.Bookmarks,
+                            imageVector = Icons.Rounded.Bookmarks,
                             contentDescription = null,
-                            tint = InkPrimary,
+                            tint = extended.inkPrimary,
                             modifier = Modifier.size(21.dp)
                         )
                     }
@@ -241,15 +240,15 @@ fun CourseDeckScreen(
                 Spacer(modifier = Modifier.width(8.dp))
 
                 FloatingCircleButton(
-                    onClick = onOpenSettingsSheet,
-                    contentDescription = "设置",
+                    onClick = onOpenSettings,
+                    contentDescription = strings.settingsTitle,
                     testTag = "settings_button",
                     backdrop = layerBackdrop
                 ) {
                     Icon(
-                        imageVector = Icons.Outlined.Settings,
+                        imageVector = Icons.Rounded.Settings,
                         contentDescription = null,
-                        tint = InkPrimary,
+                        tint = extended.inkPrimary,
                         modifier = Modifier.size(22.dp)
                     )
                 }
@@ -259,26 +258,27 @@ fun CourseDeckScreen(
 
             if (courses.isEmpty() || activeCourse == null) {
                 EmptyDeckPlaceholder(
-                    onOpenSettings = onOpenSettingsSheet,
+                    onOpenCourseLibrary = onOpenCourseSheet,
                     modifier = Modifier.padding(horizontal = 28.dp)
                 )
             } else {
-                // Dominant center collection card with soft blur on flanking cards
+                // Direct-tap center collection card opens unit list; flanking cards blur & scroll to center on tap
                 HorizontalPager(
                     state = pagerState,
-                    contentPadding = PaddingValues(horizontal = 44.dp),
-                    pageSpacing = (-8).dp,
+                    contentPadding = PaddingValues(horizontal = 40.dp),
+                    pageSpacing = (-6).dp,
                     beyondViewportPageCount = 2,
                     modifier = Modifier
                         .fillMaxWidth()
                         .widthIn(max = 680.dp)
-                        .height(388.dp)
+                        .height(412.dp)
                         .testTag("collection_card_pager")
                 ) { page ->
                     val course = courses[page]
                     val courseUnits = unitsByCourse[course.entity.id].orEmpty()
-                    val accent = remember(course.entity.id, courseUnits.firstOrNull()?.accentHex) {
-                        collectionAccent(course, courseUnits)
+                    val accent = remember(course.entity.id, courseUnits.firstOrNull()?.accentHex, monetPrimary, extended.isMonochrome) {
+                        if (extended.isMonochrome) extended.monoAccent
+                        else collectionAccent(course, courseUnits, fallbackPrimary = monetPrimary)
                     }
                     val pageOffset = ((pagerState.currentPage - page) + pagerState.currentPageOffsetFraction)
                     val absOffset = pageOffset.absoluteValue.coerceIn(0f, 1.5f)
@@ -298,10 +298,12 @@ fun CourseDeckScreen(
                             accent = accent,
                             contentAlpha = contentAlpha,
                             isCenter = isCenterPage,
-                            onSideCardClick = if (!isCenterPage) {
-                                { pagerScope.launch { pagerState.animateScrollToPage(page) } }
-                            } else {
-                                null
+                            onCardClick = {
+                                if (isCenterPage) {
+                                    onEnterCollection(course)
+                                } else {
+                                    pagerScope.launch { pagerState.animateScrollToPage(page) }
+                                }
                             },
                             modifier = Modifier
                                 .fillMaxSize()
@@ -345,66 +347,19 @@ fun CourseDeckScreen(
                     transitionSpec = { fadeIn() togetherWith fadeOut() },
                     label = "collection_title_transition"
                 ) { item ->
-                    Column(
-                        horizontalAlignment = Alignment.CenterHorizontally,
+                    Text(
+                        text = item.entity.title,
+                        style = MaterialTheme.typography.headlineSmall,
+                        color = extended.inkPrimary,
+                        fontWeight = FontWeight.Bold,
+                        textAlign = TextAlign.Center,
+                        maxLines = 1,
+                        overflow = TextOverflow.Ellipsis,
                         modifier = Modifier.padding(horizontal = 24.dp)
-                    ) {
-                        Text(
-                            text = item.entity.title,
-                            style = MaterialTheme.typography.headlineSmall,
-                            color = InkPrimary,
-                            fontWeight = FontWeight.Bold,
-                            textAlign = TextAlign.Center,
-                            maxLines = 1,
-                            overflow = TextOverflow.Ellipsis
-                        )
-                        Spacer(modifier = Modifier.height(6.dp))
-                        Text(
-                            text = item.entity.subtitle.ifBlank {
-                                "共 ${item.totalUnits} 个单元，已完成 ${item.completedUnits} 个"
-                            },
-                            style = MaterialTheme.typography.bodyMedium,
-                            color = InkSecondary,
-                            textAlign = TextAlign.Center,
-                            maxLines = 1,
-                            overflow = TextOverflow.Ellipsis
-                        )
-                    }
+                    )
                 }
 
-                Spacer(modifier = Modifier.height(22.dp))
-
-                // Primary capsule CTA with smooth color transition matching active collection card
-                Surface(
-                    onClick = { onEnterCollection(activeCourse) },
-                    shape = RoundedCornerShape(50),
-                    color = animatedActiveAccent,
-                    shadowElevation = 8.dp,
-                    modifier = Modifier
-                        .height(56.dp)
-                        .testTag("enter_collection_button")
-                ) {
-                    Row(
-                        modifier = Modifier.padding(horizontal = 40.dp),
-                        verticalAlignment = Alignment.CenterVertically,
-                        horizontalArrangement = Arrangement.spacedBy(8.dp)
-                    ) {
-                        Text(
-                            text = "进入单元集",
-                            style = MaterialTheme.typography.titleSmall,
-                            color = Color.White,
-                            fontWeight = FontWeight.Bold
-                        )
-                        Icon(
-                            imageVector = Icons.AutoMirrored.Filled.ArrowForward,
-                            contentDescription = "进入单元集",
-                            tint = Color.White,
-                            modifier = Modifier.size(20.dp)
-                        )
-                    }
-                }
-
-                Spacer(modifier = Modifier.height(18.dp))
+                Spacer(modifier = Modifier.height(14.dp))
 
                 val dotScrollState = rememberScrollState()
                 val pagerScope = rememberCoroutineScope()
@@ -417,8 +372,9 @@ fun CourseDeckScreen(
                 ) {
                     courses.forEachIndexed { index, item ->
                         val isCurrent = index == pagerState.currentPage
-                        val itemAccent = collectionAccent(item, unitsByCourse[item.entity.id].orEmpty())
-                        val dotColor = if (isCurrent) itemAccent else InkTertiary.copy(alpha = 0.30f)
+                        val itemAccent = if (extended.isMonochrome) extended.monoAccent
+                        else collectionAccent(item, unitsByCourse[item.entity.id].orEmpty(), fallbackPrimary = monetPrimary)
+                        val dotColor = if (isCurrent) itemAccent else extended.inkTertiary.copy(alpha = 0.30f)
                         Box(
                             contentAlignment = Alignment.Center,
                             modifier = Modifier
@@ -440,20 +396,24 @@ fun CourseDeckScreen(
                 }
             }
 
-            Spacer(modifier = Modifier.weight(0.95f))
+            Spacer(modifier = Modifier.weight(0.75f))
         }
     }
 }
 
-private fun collectionAccent(course: CourseOverview, units: List<UnitItem>): Color {
+internal fun collectionAccent(
+    course: CourseOverview,
+    units: List<UnitItem>,
+    fallbackPrimary: Color = ActionBlue
+): Color {
     return when {
-        course.entity.id == "pep-primary-english" -> Color(0xFF0E7A6D)
-        course.entity.id == "renai-junior-english" -> Color(0xFF2B5EA7)
-        course.entity.id == "word-sentence-builder" -> Color(0xFFB35C3E)
-        course.entity.language.equals("RU", ignoreCase = true) -> Color(0xFF6B4FA0)
-        course.entity.language.equals("HK", ignoreCase = true) -> Color(0xFFB5722A)
+        course.entity.id == "pep-primary-english" -> Color(0xFF3A7872)
+        course.entity.id == "renai-junior-english" -> fallbackPrimary
+        course.entity.id == "word-sentence-builder" -> Color(0xFF9C5D49)
+        course.entity.language.equals("RU", ignoreCase = true) -> Color(0xFF66538A)
+        course.entity.language.equals("HK", ignoreCase = true) -> Color(0xFF9B6D38)
         units.isNotEmpty() -> parseAccentColor(units.first().accentHex)
-        else -> ActionBlue
+        else -> fallbackPrimary
     }
 }
 
@@ -464,7 +424,7 @@ private fun CollectionDeckCard(
     accent: Color,
     contentAlpha: Float,
     isCenter: Boolean,
-    onSideCardClick: (() -> Unit)?,
+    onCardClick: () -> Unit,
     modifier: Modifier = Modifier
 ) {
     val totalUnits = course.totalUnits
@@ -485,28 +445,35 @@ private fun CollectionDeckCard(
         else -> langCode
     }
 
+    val strings = LocalAppStrings.current
+    val extended = LocalBailianColors.current
+    val cardShape = RoundedCornerShape(38.dp)
+
     Surface(
-        shape = RoundedCornerShape(28.dp),
-        color = CardWhite,
+        shape = cardShape,
+        color = extended.cardSurface,
+        border = if (extended.isDark) androidx.compose.foundation.BorderStroke(1.dp, extended.cardBorder) else null,
         modifier = modifier
             .shadow(
-                elevation = if (isCenter) 22.dp else 8.dp,
-                shape = RoundedCornerShape(28.dp),
+                elevation = if (extended.isDark) 0.dp else if (isCenter) 22.dp else 8.dp,
+                shape = cardShape,
                 ambientColor = Color(0x280F172A),
                 spotColor = Color(0x2E0F172A)
             )
-            .clip(RoundedCornerShape(28.dp))
-            .then(if (onSideCardClick != null) Modifier.clickable(onClick = onSideCardClick) else Modifier)
+            .clip(cardShape)
+            .clickable(onClick = onCardClick)
+            .let {
+                if (isCenter) it.testTag("collection_center_card") else it
+            }
     ) {
         Box(modifier = Modifier.fillMaxSize()) {
-            // Subtle top accent wash for visual identity
             Box(
                 modifier = Modifier
                     .fillMaxWidth()
-                    .height(132.dp)
+                    .height(142.dp)
                     .background(
                         Brush.verticalGradient(
-                            colors = listOf(accent.copy(alpha = 0.16f), Color.Transparent)
+                            colors = listOf(accent.copy(alpha = if (extended.isDark) 0.22f else 0.14f), Color.Transparent)
                         )
                     )
             )
@@ -514,11 +481,10 @@ private fun CollectionDeckCard(
             Column(
                 modifier = Modifier
                     .fillMaxSize()
-                    .padding(horizontal = 24.dp, vertical = 22.dp)
+                    .padding(horizontal = 26.dp, vertical = 24.dp)
                     .alpha(contentAlpha),
                 verticalArrangement = Arrangement.SpaceBetween
             ) {
-                // Top language folder badge + unit count pill
                 Row(
                     modifier = Modifier.fillMaxWidth(),
                     horizontalArrangement = Arrangement.SpaceBetween,
@@ -527,8 +493,8 @@ private fun CollectionDeckCard(
                     Box(
                         modifier = Modifier
                             .clip(RoundedCornerShape(50))
-                            .background(accent.copy(alpha = 0.16f))
-                            .padding(horizontal = 12.dp, vertical = 5.dp)
+                            .background(accent.copy(alpha = if (extended.isDark) 0.24f else 0.15f))
+                            .padding(horizontal = 13.dp, vertical = 6.dp)
                     ) {
                         Text(
                             text = langLabel,
@@ -539,22 +505,21 @@ private fun CollectionDeckCard(
                     }
                     if (completedUnits >= totalUnits && totalUnits > 0) {
                         Icon(
-                            imageVector = Icons.Default.CheckCircle,
-                            contentDescription = "已全部完成",
-                            tint = SuccessGreen,
+                            imageVector = Icons.Rounded.CheckCircle,
+                            contentDescription = strings.completedBadge,
+                            tint = extended.success,
                             modifier = Modifier.size(22.dp)
                         )
                     } else {
                         Icon(
-                            imageVector = Icons.Default.MenuBook,
+                            imageVector = Icons.Rounded.MenuBook,
                             contentDescription = null,
-                            tint = accent.copy(alpha = 0.7f),
+                            tint = accent.copy(alpha = 0.78f),
                             modifier = Modifier.size(22.dp)
                         )
                     }
                 }
 
-                // Dominant middle collection title & sample line
                 Column(
                     verticalArrangement = Arrangement.spacedBy(12.dp),
                     modifier = Modifier.fillMaxWidth()
@@ -562,10 +527,10 @@ private fun CollectionDeckCard(
                     Text(
                         text = course.entity.title,
                         style = MaterialTheme.typography.headlineMedium,
-                        fontSize = 25.sp,
-                        lineHeight = 33.sp,
+                        fontSize = 26.sp,
+                        lineHeight = 34.sp,
                         fontWeight = FontWeight.ExtraBold,
-                        color = InkPrimary,
+                        color = extended.inkPrimary,
                         maxLines = 2,
                         overflow = TextOverflow.Ellipsis
                     )
@@ -575,14 +540,13 @@ private fun CollectionDeckCard(
                             fontFamily = EditorialSerifFamily,
                             fontSize = 16.sp,
                             lineHeight = 23.sp,
-                            color = InkSecondary,
+                            color = extended.inkSecondary,
                             maxLines = 2,
                             overflow = TextOverflow.Ellipsis
                         )
                     }
                 }
 
-                // Bottom progress & stats strip
                 Column(
                     verticalArrangement = Arrangement.spacedBy(10.dp),
                     modifier = Modifier.fillMaxWidth()
@@ -593,22 +557,22 @@ private fun CollectionDeckCard(
                         verticalAlignment = Alignment.CenterVertically
                     ) {
                         Text(
-                            text = "$totalUnits 单元  $totalQuizzes 题",
+                            text = "$totalUnits ${strings.unitsCountLabel}  $totalQuizzes ${strings.questionsCountLabel}",
                             style = MaterialTheme.typography.labelMedium,
-                            color = InkSecondary,
+                            color = extended.inkSecondary,
                             fontWeight = FontWeight.SemiBold
                         )
                         Text(
                             text = "$completedUnits/$totalUnits",
                             style = MaterialTheme.typography.labelLarge,
-                            color = if (progress >= 1f) SuccessGreen else accent,
+                            color = if (progress >= 1f) extended.success else accent,
                             fontWeight = FontWeight.ExtraBold
                         )
                     }
                     LinearProgressIndicator(
                         progress = { progress },
-                        color = if (progress >= 1f) SuccessGreen else accent,
-                        trackColor = HairlineDivider,
+                        color = if (progress >= 1f) extended.success else accent,
+                        trackColor = extended.hairlineDivider,
                         modifier = Modifier
                             .fillMaxWidth()
                             .height(8.dp)
@@ -622,55 +586,53 @@ private fun CollectionDeckCard(
 
 @Composable
 private fun EmptyDeckPlaceholder(
-    onOpenSettings: () -> Unit,
+    onOpenCourseLibrary: () -> Unit,
     modifier: Modifier = Modifier
 ) {
+    val strings = LocalAppStrings.current
+    val extended = LocalBailianColors.current
     Surface(
-        shape = RoundedCornerShape(28.dp),
-        color = CardWhite,
-        shadowElevation = 8.dp,
+        shape = RoundedCornerShape(38.dp),
+        color = extended.cardSurface,
+        border = if (extended.isDark) androidx.compose.foundation.BorderStroke(1.dp, extended.cardBorder) else null,
+        shadowElevation = if (extended.isDark) 0.dp else 8.dp,
         modifier = modifier.fillMaxWidth()
     ) {
         Column(
             modifier = Modifier.padding(32.dp),
             horizontalAlignment = Alignment.CenterHorizontally,
-            verticalArrangement = Arrangement.spacedBy(12.dp)
+            verticalArrangement = Arrangement.spacedBy(16.dp)
         ) {
             Box(
                 modifier = Modifier
-                    .size(56.dp)
+                    .size(58.dp)
                     .clip(CircleShape)
-                    .background(ActionBlueSoft),
+                    .background(MaterialTheme.colorScheme.primaryContainer),
                 contentAlignment = Alignment.Center
             ) {
                 Icon(
                     imageVector = Icons.Rounded.BookmarkBorder,
                     contentDescription = null,
-                    tint = ActionBlue,
+                    tint = MaterialTheme.colorScheme.primary,
                     modifier = Modifier.size(28.dp)
                 )
             }
             Text(
-                text = "还没有单元集",
-                style = MaterialTheme.typography.titleLarge
+                text = strings.noCourses,
+                style = MaterialTheme.typography.titleLarge,
+                color = extended.inkPrimary
             )
-            Text(
-                text = "前往设置中导入本地 JSON / ZIP 课程或选择下载在线课程。",
-                style = MaterialTheme.typography.bodyMedium,
-                textAlign = TextAlign.Center
-            )
-            Spacer(modifier = Modifier.height(4.dp))
             Surface(
-                onClick = onOpenSettings,
+                onClick = onOpenCourseLibrary,
                 shape = RoundedCornerShape(50),
-                color = ActionBlue,
-                modifier = Modifier.testTag("empty_settings_button")
+                color = MaterialTheme.colorScheme.primary,
+                modifier = Modifier.testTag("empty_library_button")
             ) {
                 Text(
-                    text = "打开设置",
-                    color = Color.White,
+                    text = strings.courseLibrary,
+                    color = MaterialTheme.colorScheme.onPrimary,
                     style = MaterialTheme.typography.labelLarge,
-                    modifier = Modifier.padding(horizontal = 24.dp, vertical = 12.dp)
+                    modifier = Modifier.padding(horizontal = 26.dp, vertical = 13.dp)
                 )
             }
         }

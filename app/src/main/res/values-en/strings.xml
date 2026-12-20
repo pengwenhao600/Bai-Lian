@@ -1,0 +1,25 @@
+<resources>
+    <string name="app_name">Bailian</string>
+    <string name="cd_course_library">Course Library</string>
+    <string name="cd_switch_course">Switch Course</string>
+    <string name="cd_saved_notes">Saved &amp; Notes</string>
+    <string name="cd_more_menu">More</string>
+    <string name="cd_open_lesson">Open Unit</string>
+    <string name="cd_import_course">Import Course</string>
+    <string name="cd_back_to_deck">Back</string>
+    <string name="cd_toggle_bookmark">Bookmark</string>
+    <string name="cd_toggle_complete">Complete</string>
+    <string name="cd_speak_normal">Speak</string>
+    <string name="cd_speak_slow">Slow Speak</string>
+    <string name="tab_home">Home</string>
+    <string name="tab_mozui">Speak</string>
+    <string name="tab_mine">Me</string>
+    <string name="label_my_notes">My Notes</string>
+    <string name="hint_note_input">Notes</string>
+    <string name="label_saved_tab">Saved</string>
+    <string name="label_notes_tab">Notes</string>
+    <string name="empty_saved">No saved items</string>
+    <string name="empty_notes">No notes</string>
+    <string name="empty_courses">No courses</string>
+    <string name="toast_tts_unavailable">No English TTS engine found</string>
+</resources>

@@ -504,6 +504,12 @@ class CourseRepository(
         }
     }
 
+    suspend fun setUnitReviewed(courseId: String, unitId: String, reviewed: Boolean) {
+        withContext(Dispatchers.IO) {
+            dao.updateReviewed(courseId, unitId, reviewed)
+        }
+    }
+
     suspend fun setUnitBookmarked(courseId: String, unitId: String, bookmarked: Boolean) {
         withContext(Dispatchers.IO) {
             dao.updateBookmarked(courseId, unitId, bookmarked)
