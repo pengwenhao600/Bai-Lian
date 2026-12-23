@@ -1,18 +1,18 @@
 {
   "schemaVersion": 1,
   "id": "renai-g8a-2024",
-  "title": "八年级上册 · 仁爱版（2024新版）",
+  "title": "八年级上册 · 仁爱版",
   "subtitle": "2024新版同步课程：梦想职业、艺术、健康、成长、神奇之地与太空",
   "author": "百练社区",
   "language": "en",
-  "version": "1.0.2",
+  "version": "1.0.1",
   "units": [
     {
       "id": "g8a_u1",
       "badgeTop": "U",
       "badgeBottom": "1",
       "accentHex": "#F97316",
-      "title": "第一单元 我的梦想职业",
+      "title": "Unit 1 My Dream Job 我的梦想职业",
       "summary": "谈论职业与梦想，学会用一般将来时规划未来",
       "sentences": [
         {
@@ -324,7 +324,7 @@
       "badgeTop": "U",
       "badgeBottom": "2",
       "accentHex": "#8B5CF6",
-      "title": "第二单元 艺术的世界",
+      "title": "Unit 2 The World of Art 艺术的世界",
       "summary": "认识艺术形式与中国民间艺术，学会用感叹句表达感受",
       "sentences": [
         {
@@ -636,7 +636,7 @@
       "badgeTop": "U",
       "badgeBottom": "3",
       "accentHex": "#22C55E",
-      "title": "第三单元 健康的身体，健康的心灵",
+      "title": "Unit 3 Sound Body, Sound Mind 健康的身体，健康的心灵",
       "summary": "谈论疾病与健康习惯，学会看医生和给出健康建议",
       "sentences": [
         {
@@ -948,7 +948,7 @@
       "badgeTop": "U",
       "badgeBottom": "4",
       "accentHex": "#EAB308",
-      "title": "第四单元 变化与成长",
+      "title": "Unit 4 Changing and Growing 变化与成长",
       "summary": "谈论成长烦恼与压力，学会用过去进行时描述过去某时的活动",
       "sentences": [
         {
@@ -1260,7 +1260,7 @@
       "badgeTop": "U",
       "badgeBottom": "5",
       "accentHex": "#0EA5E9",
-      "title": "第五单元 神奇的地方",
+      "title": "Unit 5 Amazing Places 神奇的地方",
       "summary": "认识世界地标与旅行，学会用不定式表达目的和计划",
       "sentences": [
         {
@@ -1572,7 +1572,7 @@
       "badgeTop": "U",
       "badgeBottom": "6",
       "accentHex": "#6D28D9",
-      "title": "第六单元 地球与太空",
+      "title": "Unit 6 Earth and Beyond 地球与太空",
       "summary": "探索太阳系与太空，学会用比较级和最高级比较事物",
       "sentences": [
         {

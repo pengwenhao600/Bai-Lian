@@ -73,14 +73,13 @@ import com.example.R
 import com.example.data.CourseOverview
 import com.example.data.UnitItem
 import com.example.ui.components.HyperOsAmbientBackground
-import com.example.ui.components.SolidLiquidPillButton
+import com.example.ui.glasmio.GlassPillButton
 import com.example.ui.i18n.LocalAppStrings
 import com.example.ui.theme.ActionBlue
 import com.example.ui.theme.EditorialSerifFamily
 import com.example.ui.theme.LocalBailianColors
 import com.example.ui.theme.parseAccentColor
-import com.kyant.backdrop.backdrops.layerBackdrop
-import com.kyant.backdrop.backdrops.rememberLayerBackdrop
+import com.example.ui.glasmio.GlassStage
 import kotlinx.coroutines.flow.distinctUntilChanged
 import kotlinx.coroutines.launch
 import kotlin.math.absoluteValue
@@ -148,15 +147,15 @@ fun CourseDeckScreen(
         label = "active_collection_accent"
     )
 
-    val layerBackdrop = rememberLayerBackdrop()
-
-    Box(modifier = modifier.fillMaxSize()) {
-        HyperOsAmbientBackground(
-            accentColor = animatedActiveAccent,
-            modifier = Modifier
-                .fillMaxSize()
-                .layerBackdrop(layerBackdrop)
-        )
+    GlassStage(
+        modifier = modifier.fillMaxSize(),
+        background = {
+            HyperOsAmbientBackground(
+                accentColor = animatedActiveAccent,
+                modifier = Modifier.fillMaxSize()
+            )
+        }
+    ) { layerBackdrop ->
 
         Column(
             modifier = Modifier
@@ -173,26 +172,11 @@ fun CourseDeckScreen(
                     .padding(horizontal = 16.dp, vertical = 12.dp),
                 verticalAlignment = Alignment.CenterVertically
             ) {
-                FloatingCircleButton(
-                    onClick = onOpenCourseSheet,
-                    contentDescription = stringResource(R.string.cd_course_library),
-                    testTag = "course_library_button",
-                    backdrop = layerBackdrop
-                ) {
-                    Icon(
-                        imageVector = Icons.AutoMirrored.Rounded.LibraryBooks,
-                        contentDescription = null,
-                        tint = extended.inkPrimary,
-                        modifier = Modifier.size(21.dp)
-                    )
-                }
-
                 Spacer(modifier = Modifier.width(10.dp))
 
-                SolidLiquidPillButton(
+                GlassPillButton(
                     onClick = onOpenCourseSheet,
                     backdrop = layerBackdrop,
-                    surfaceColor = extended.cardSurface,
                     horizontalPadding = 18.dp,
                     testTag = "course_switcher_pill"
                 ) {
@@ -211,47 +195,8 @@ fun CourseDeckScreen(
 
                 Spacer(modifier = Modifier.weight(1f))
 
-                Box {
-                    FloatingCircleButton(
-                        onClick = onOpenSavedScreen,
-                        contentDescription = strings.savedAndNotesTitle,
-                        testTag = "saved_notes_button",
-                        backdrop = layerBackdrop
-                    ) {
-                        Icon(
-                            imageVector = Icons.Rounded.Bookmarks,
-                            contentDescription = null,
-                            tint = extended.inkPrimary,
-                            modifier = Modifier.size(21.dp)
-                        )
-                    }
-                    if (savedCount > 0) {
-                        Box(
-                            modifier = Modifier
-                                .align(Alignment.TopEnd)
-                                .padding(top = 8.dp, end = 8.dp)
-                                .size(9.dp)
-                                .clip(CircleShape)
-                                .background(animatedActiveAccent)
-                        )
-                    }
-                }
-
                 Spacer(modifier = Modifier.width(8.dp))
 
-                FloatingCircleButton(
-                    onClick = onOpenSettings,
-                    contentDescription = strings.settingsTitle,
-                    testTag = "settings_button",
-                    backdrop = layerBackdrop
-                ) {
-                    Icon(
-                        imageVector = Icons.Rounded.Settings,
-                        contentDescription = null,
-                        tint = extended.inkPrimary,
-                        modifier = Modifier.size(22.dp)
-                    )
-                }
             }
 
             Spacer(modifier = Modifier.weight(0.55f))

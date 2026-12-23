@@ -1,6 +1,8 @@
 [
   "EN/english-progressive-core.json",
   "EN/word-sentence-builder.json",
+  "EN/pep-primary-english.json",
+  "EN/renai-junior-english.json",
   "EN/pep-g1a-2024.json",
   "EN/pep-g1b-2024.json",
   "EN/pep-g2a-2024.json",
@@ -18,6 +20,5 @@
   "EN/renai-g8a-2024.json",
   "EN/renai-g8b-2024.json",
   "EN/renai-g9a-2024.json",
-  "EN/renai-g9b-2024.json",
-  "EN/tw-traditional-chinese.json"
+  "EN/renai-g9b-2024.json"
 ]

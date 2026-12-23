@@ -45,9 +45,7 @@ import androidx.compose.material3.Surface
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.CompositionLocalProvider
-import com.kyant.backdrop.backdrops.emptyBackdrop
-import com.kyant.backdrop.backdrops.layerBackdrop
-import com.kyant.backdrop.backdrops.rememberLayerBackdrop
+import com.example.ui.glasmio.rememberGlassRecorder
 import androidx.compose.runtime.DisposableEffect
 import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.getValue
@@ -86,6 +84,7 @@ import com.example.ui.components.LocalDockStyle
 import com.example.ui.i18n.LocalAppStrings
 import com.example.ui.i18n.stringsFor
 import com.example.ui.screens.CourseDeckScreen
+import com.example.ui.screens.collectionAccent
 import com.example.ui.screens.LessonDetailScreen
 import com.example.ui.screens.MineScreen
 import com.example.ui.screens.MoZuiScreen
@@ -366,7 +365,12 @@ private fun BailianAppContent(
     val dockStyle = state.appSettings.dockStyle
     val isGlassDock = dockStyle == DockStyle.GLASS
     // Records the whole screen content so the glass capsule can refract what scrolls behind it.
-    val rootBackdrop = rememberLayerBackdrop()
+    val glassRecorder = rememberGlassRecorder()
+    // "Mine" uses the same flowing background as Home / Speak, tinted by the active course.
+    val mineAccent = remember(state.activeCourse, state.activeCourseUnits, monetPrimary) {
+        state.activeCourse?.let { collectionAccent(it, state.activeCourseUnits, fallbackPrimary = monetPrimary) }
+            ?: monetPrimary
+    }
 
     CompositionLocalProvider(
         LocalAppFeedback provides feedbackController,
@@ -377,12 +381,12 @@ private fun BailianAppContent(
                 .fillMaxSize()
                 .background(monetBackground)
         ) {
-            // Page content. In glass mode it is recorded into `rootBackdrop` (the background colour is
+            // Page content. In glass mode it is recorded for the glass dock (the background colour is
             // drawn after the recording modifier so it is part of the recording too).
             Box(
                 modifier = Modifier
                     .fillMaxSize()
-                    .then(if (isGlassDock) Modifier.layerBackdrop(rootBackdrop) else Modifier)
+                    .then(if (isGlassDock) glassRecorder.record else Modifier)
                     .background(monetBackground)
             ) {
                 if (state.isLoading) {
@@ -468,6 +472,7 @@ private fun BailianAppContent(
                                         bookmarkedCount = state.bookmarkedUnits.size,
                                         notedCount = state.notedUnits.size,
                                         smartConfig = state.smartConfig,
+                                        accentColor = mineAccent,
                                         onOpenCourseLibrary = { viewModel.setCourseSheetVisible(true) },
                                         onOpenSavedNotes = viewModel::openSavedAndNotes,
                                         onOpenSettings = viewModel::openSettings
@@ -598,7 +603,7 @@ private fun BailianAppContent(
                     selectedTab = selectedDockTab,
                     onSelectTab = viewModel::selectBottomTab,
                     dockStyle = dockStyle,
-                    backdrop = if (isGlassDock) rootBackdrop else emptyBackdrop(),
+                    glassBackdrop = if (isGlassDock) glassRecorder.backdrop else null,
                     accentColor = monetPrimary
                 )
             }

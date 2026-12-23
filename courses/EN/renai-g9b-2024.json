@@ -1,19 +1,19 @@
 {
   "schemaVersion": 1,
   "id": "renai-g9b-2024",
-  "title": "九年级下册 · 仁爱版（2024新版）",
-  "subtitle": "2024新版同步课程：毕业季复习、被动语态与定语从句",
+  "title": "九年级下册 · 仁爱版",
+  "subtitle": "2024新版同步课程（占位版）：毕业季复习、被动语态与定语从句，单元标题待正式版确认",
   "author": "百练社区",
   "language": "en",
-  "version": "1.0.2",
+  "version": "1.0.1",
   "units": [
     {
       "id": "g9b_u7",
       "badgeTop": "U",
       "badgeBottom": "7",
       "accentHex": "#0EA5E9",
-      "title": "第七单元 珍惜校园时光",
-      "summary": "回望初中三年生活，复习现在完成时，谈经历、变化与收获",
+      "title": "Unit 7 Cherishing Our School Days 珍惜校园时光（占位标题）",
+      "summary": "待正式版确认：回望初中三年生活，复习现在完成时，谈经历、变化与收获",
       "sentences": [
         {
           "id": "g9b_u7_s1",
@@ -324,8 +324,8 @@
       "badgeTop": "U",
       "badgeBottom": "8",
       "accentHex": "#F59E0B",
-      "title": "第八单元 共创美好未来",
-      "summary": "科技、环保与社会责任，复习被动语态，谈规则、发明与行动",
+      "title": "Unit 8 Building a Better Future 共创美好未来（占位标题）",
+      "summary": "待正式版确认：科技、环保与社会责任，复习被动语态，谈规则、发明与行动",
       "sentences": [
         {
           "id": "g9b_u8_s1",
@@ -636,8 +636,8 @@
       "badgeTop": "U",
       "badgeBottom": "9",
       "accentHex": "#8B5CF6",
-      "title": "第九单元 告别与梦想",
-      "summary": "毕业季与未来规划，复习定语从句，表达感谢、祝福与梦想",
+      "title": "Unit 9 Saying Goodbye, Dreaming Big 告别与梦想（占位标题）",
+      "summary": "待正式版确认：毕业季与未来规划，复习定语从句，表达感谢、祝福与梦想",
       "sentences": [
         {
           "id": "g9b_u9_s1",

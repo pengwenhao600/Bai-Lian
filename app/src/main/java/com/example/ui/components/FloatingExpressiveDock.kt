@@ -62,6 +62,7 @@ import com.example.settings.DockStyle
 import com.example.ui.i18n.LocalAppStrings
 import com.example.ui.theme.ActionBlue
 import com.example.ui.glass.GlassDock
+import com.example.ui.glasmio.GlassBackdrop
 import com.example.ui.theme.LocalBailianColors
 import com.kyant.backdrop.Backdrop
 import com.kyant.backdrop.backdrops.emptyBackdrop
@@ -79,9 +80,10 @@ enum class BottomTab(
 }
 
 /**
- * Material Design 3 Expressive bottom dock with 3 destinations (Home, Speak, Me).
- * Supports both Floating capsule and Fixed docked bar styles, and supports instant tap as well as
- * long-press + horizontal slide scrubbing across tabs.
+ * Bottom dock with 3 destinations (Home, Speak, Me).
+ * - [DockStyle.GLASS]: thin Glasmio liquid glass capsule (needs [glassBackdrop], the recorded page).
+ * - [DockStyle.FLOATING] / [DockStyle.FIXED]: classic solid capsule / docked bar. Both support
+ *   instant tap as well as long-press + horizontal slide scrubbing across tabs.
  */
 @Composable
 fun FloatingExpressiveDock(
@@ -89,15 +91,14 @@ fun FloatingExpressiveDock(
     onSelectTab: (BottomTab) -> Unit,
     modifier: Modifier = Modifier,
     dockStyle: DockStyle = DockStyle.FLOATING,
-    backdrop: Backdrop = emptyBackdrop(),
+    glassBackdrop: GlassBackdrop? = null,
     accentColor: Color = ActionBlue
 ) {
-    if (dockStyle == DockStyle.GLASS) {
-        // Real liquid glass, ported from Kyant0/AndroidLiquidGlass (see ui/glass).
+    if (dockStyle == DockStyle.GLASS && glassBackdrop != null) {
         GlassDock(
             selectedTab = selectedTab,
             onSelectTab = onSelectTab,
-            backdrop = backdrop,
+            backdrop = glassBackdrop,
             accentColor = accentColor,
             modifier = modifier
         )
@@ -106,8 +107,7 @@ fun FloatingExpressiveDock(
             selectedTab = selectedTab,
             onSelectTab = onSelectTab,
             modifier = modifier,
-            dockStyle = dockStyle,
-            backdrop = backdrop,
+            dockStyle = if (dockStyle == DockStyle.GLASS) DockStyle.FLOATING else dockStyle,
             accentColor = accentColor
         )
     }

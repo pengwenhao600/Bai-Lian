@@ -1,18 +1,18 @@
 {
   "schemaVersion": 1,
   "id": "pep-g4a-2024",
-  "title": "四年级上册 · 人教版PEP（2024新版）",
+  "title": "四年级上册 · 人教版PEP",
   "subtitle": "2024新版同步课程：在家帮忙、朋友、社区、天气与季节",
   "author": "百练社区",
   "language": "en",
-  "version": "1.0.2",
+  "version": "1.0.1",
   "units": [
     {
       "id": "g4a_u1",
       "badgeTop": "U",
       "badgeBottom": "1",
       "accentHex": "#F59E0B",
-      "title": "第一单元 在家帮忙",
+      "title": "Unit 1 Helping at home 在家帮忙",
       "summary": "介绍家人职业，学会说自己能帮家里做什么",
       "sentences": [
         {
@@ -324,7 +324,7 @@
       "badgeTop": "U",
       "badgeBottom": "2",
       "accentHex": "#10B981",
-      "title": "第二单元 我的朋友",
+      "title": "Unit 2 My friends 我的朋友",
       "summary": "描述朋友的外貌和性格，区分 have 和 has",
       "sentences": [
         {
@@ -636,7 +636,7 @@
       "badgeTop": "U",
       "badgeBottom": "3",
       "accentHex": "#3B82F6",
-      "title": "第三单元 我们住的地方",
+      "title": "Unit 3 Places we live in 我们住的地方",
       "summary": "介绍居住环境和房间，说清东西在哪里",
       "sentences": [
         {
@@ -948,7 +948,7 @@
       "badgeTop": "U",
       "badgeBottom": "4",
       "accentHex": "#8B5CF6",
-      "title": "第四单元 社区互助",
+      "title": "Unit 4 Helping in the community 社区互助",
       "summary": "认识社区场所，学会提建议和帮助邻居",
       "sentences": [
         {
@@ -1260,7 +1260,7 @@
       "badgeTop": "U",
       "badgeBottom": "5",
       "accentHex": "#06B6D4",
-      "title": "第五单元 天气与我们",
+      "title": "Unit 5 The weather and us 天气与我们",
       "summary": "谈论天气，知道不同天气穿什么、做什么",
       "sentences": [
         {
@@ -1572,7 +1572,7 @@
       "badgeTop": "U",
       "badgeBottom": "6",
       "accentHex": "#EC4899",
-      "title": "第六单元 季节变化",
+      "title": "Unit 6 Changing for the seasons 季节变化",
       "summary": "谈论四季和衣物归属，学会用 whose 提问",
       "sentences": [
         {
@@ -1884,7 +1884,7 @@
       "badgeTop": "R",
       "badgeBottom": "★",
       "accentHex": "#F97316",
-      "title": "复习单元 让我们帮忙吧（复习）",
+      "title": "Revision Let's help! 复习：让我们帮忙吧",
       "summary": "综合复习全册：提建议、表能力、请求许可",
       "sentences": [
         {

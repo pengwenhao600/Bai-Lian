@@ -1,18 +1,18 @@
 {
   "schemaVersion": 1,
   "id": "pep-g3b-2024",
-  "title": "三年级下册 · 人教版PEP（2024新版）",
+  "title": "三年级下册 · 人教版PEP",
   "subtitle": "2024新版同步课程：认识新朋友、健康食物与生活中的数字",
   "author": "百练社区",
   "language": "en",
-  "version": "1.0.2",
+  "version": "1.0.1",
   "units": [
     {
       "id": "g3b_u1",
       "badgeTop": "U",
       "badgeBottom": "1",
       "accentHex": "#F59E0B",
-      "title": "第一单元 认识新朋友",
+      "title": "Unit 1 Meeting new people 认识新朋友",
       "summary": "介绍自己来自哪里，认识新同学，礼貌待人",
       "sentences": [
         {
@@ -324,7 +324,7 @@
       "badgeTop": "U",
       "badgeBottom": "2",
       "accentHex": "#0EA5E9",
-      "title": "第二单元 我的言行",
+      "title": "Unit 2 My words and actions 我的言行",
       "summary": "用 have/has 描述外貌，说出感受，做有礼貌的好孩子",
       "sentences": [
         {
@@ -636,7 +636,7 @@
       "badgeTop": "U",
       "badgeBottom": "3",
       "accentHex": "#10B981",
-      "title": "第三单元 学习工具与感官",
+      "title": "Unit 3 Tools and senses for learning 学习工具与感官",
       "summary": "借用学习用品，用眼睛耳朵鼻子去感知世界",
       "sentences": [
         {
@@ -948,7 +948,7 @@
       "badgeTop": "U",
       "badgeBottom": "4",
       "accentHex": "#8B5CF6",
-      "title": "第四单元 健康食物",
+      "title": "Unit 4 Healthy food 健康食物",
       "summary": "点餐、请人吃东西，学会选择健康食物",
       "sentences": [
         {
@@ -1260,7 +1260,7 @@
       "badgeTop": "U",
       "badgeBottom": "5",
       "accentHex": "#EC4899",
-      "title": "第五单元 旧物",
+      "title": "Unit 5 Old things 旧物",
       "summary": "寻找旧玩具和旧物品，说清东西在哪里",
       "sentences": [
         {
@@ -1571,7 +1571,7 @@
       "badgeTop": "U",
       "badgeBottom": "6",
       "accentHex": "#06B6D4",
-      "title": "第六单元 生活中的数字",
+      "title": "Unit 6 Numbers in life 生活中的数字",
       "summary": "认识 11 到 20，数一数、问价格，数字帮大忙",
       "sentences": [
         {
@@ -1882,7 +1882,7 @@
       "badgeTop": "R",
       "badgeBottom": "★",
       "accentHex": "#F97316",
-      "title": "复习单元 去学校义卖会（复习）",
+      "title": "Revision Going to a school fair 去学校义卖会（复习）",
       "summary": "在义卖会上综合运用本册句型：认识朋友、借东西、选食物、问价格",
       "sentences": [
         {

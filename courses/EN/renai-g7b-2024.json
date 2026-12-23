@@ -1,18 +1,18 @@
 {
   "schemaVersion": 1,
   "id": "renai-g7b-2024",
-  "title": "七年级下册 · 仁爱版（2024新版）",
+  "title": "七年级下册 · 仁爱版",
   "subtitle": "2024新版同步课程：购物、蓝色星球、出行、助人、规则与合作",
   "author": "百练社区",
   "language": "en",
-  "version": "1.0.2",
+  "version": "1.0.1",
   "units": [
     {
       "id": "g7b_u7",
       "badgeTop": "U",
       "badgeBottom": "7",
       "accentHex": "#F59E0B",
-      "title": "第七单元 做个聪明的购物者",
+      "title": "Unit 7 Being a Smart Shopper 做个聪明的购物者",
       "summary": "谈论购物和价格，学会列购物清单，做理性消费者",
       "sentences": [
         {
@@ -332,7 +332,7 @@
       "badgeTop": "U",
       "badgeBottom": "8",
       "accentHex": "#0284C7",
-      "title": "第八单元 我们蓝色的星球",
+      "title": "Unit 8 Our Blue Planet 我们蓝色的星球",
       "summary": "认识水资源的重要性，学会用英语谈节水和保护地球",
       "sentences": [
         {
@@ -644,7 +644,7 @@
       "badgeTop": "U",
       "badgeBottom": "9",
       "accentHex": "#16A34A",
-      "title": "第九单元 从这里到那里",
+      "title": "Unit 9 From Here to There 从这里到那里",
       "summary": "学会描述地点方位、问路指路，谈论旅行经历",
       "sentences": [
         {
@@ -956,7 +956,7 @@
       "badgeTop": "U",
       "badgeBottom": "10",
       "accentHex": "#DB2777",
-      "title": "第十单元 伸出援手",
+      "title": "Unit 10 Lending a Helping Hand 伸出援手",
       "summary": "谈论志愿服务和社区生活，学会讲述过去助人的经历",
       "sentences": [
         {
@@ -1268,7 +1268,7 @@
       "badgeTop": "U",
       "badgeBottom": "11",
       "accentHex": "#7C3AED",
-      "title": "第十一单元 规则很重要",
+      "title": "Unit 11 Rules Matter! 规则很重要",
       "summary": "谈论班规和交通规则，学会用英语表达必须与应该",
       "sentences": [
         {
@@ -1580,7 +1580,7 @@
       "badgeTop": "U",
       "badgeBottom": "12",
       "accentHex": "#EA580C",
-      "title": "第十二单元 团结合作更美好",
+      "title": "Unit 12 Better Together 团结合作更美好",
       "summary": "谈论团队合作和集体活动，学会描述做事的方式",
       "sentences": [
         {

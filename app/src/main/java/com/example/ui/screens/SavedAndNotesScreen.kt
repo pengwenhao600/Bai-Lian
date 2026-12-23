@@ -56,6 +56,7 @@ import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.unit.dp
 import com.example.data.UnitItem
 import com.example.ui.components.HyperOsAmbientBackground
+import com.example.ui.glasmio.GlassStage
 import com.example.ui.i18n.LocalAppStrings
 import com.example.ui.theme.LocalBailianColors
 import com.example.ui.theme.parseAccentColor
@@ -88,11 +89,15 @@ fun SavedAndNotesScreen(
         }
     }
 
-    Box(modifier = modifier.fillMaxSize()) {
-        HyperOsAmbientBackground(
-            accentColor = monetPrimary,
-            modifier = Modifier.fillMaxSize()
-        )
+    GlassStage(
+        modifier = modifier.fillMaxSize(),
+        background = {
+            HyperOsAmbientBackground(
+                accentColor = monetPrimary,
+                modifier = Modifier.fillMaxSize()
+            )
+        }
+    ) { glassBackdrop ->
         Column(
             modifier = Modifier
                 .fillMaxSize()
@@ -111,6 +116,7 @@ fun SavedAndNotesScreen(
                     onClick = onBack,
                     contentDescription = strings.back,
                     testTag = "saved_back_button",
+                    backdrop = glassBackdrop,
                     surfaceColor = extended.cardSurface
                 ) {
                     Icon(

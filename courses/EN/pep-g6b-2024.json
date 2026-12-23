@@ -1,19 +1,19 @@
 {
   "schemaVersion": 1,
   "id": "pep-g6b-2024",
-  "title": "六年级下册 · 人教版PEP（2024新版）",
-  "subtitle": "2024新版同步课程：各国朋友与英雄、传统故事、今昔变化、发明与毕业周",
+  "title": "六年级下册 · 人教版PEP",
+  "subtitle": "2024新版同步课程：各国朋友与英雄、传统故事、今昔变化、发明与毕业周（单元标题待正式版确认）",
   "author": "百练社区",
   "language": "en",
-  "version": "1.0.2",
+  "version": "1.0.1",
   "units": [
     {
       "id": "g6b_u1",
       "badgeTop": "U",
       "badgeBottom": "1",
       "accentHex": "#2563EB",
-      "title": "第一单元 各国新朋友与心目中的英雄",
-      "summary": "冬令营里结识各国新朋友，介绍国家、语言和自己心目中的英雄",
+      "title": "Unit 1 Friends Around the World and My Hero 各国新朋友与心目中的英雄",
+      "summary": "冬令营里结识各国新朋友，介绍国家、语言和自己心目中的英雄（单元标题为占位，待正式版确认）",
       "sentences": [
         {
           "id": "g6b_u1_s1",
@@ -324,8 +324,8 @@
       "badgeTop": "U",
       "badgeBottom": "2",
       "accentHex": "#B45309",
-      "title": "第二单元 传统文化与故事",
-      "summary": "讲中国传统故事，认识传统文化，学习用过去时叙述故事",
+      "title": "Unit 2 Traditional Stories and Culture 传统文化与故事",
+      "summary": "讲中国传统故事，认识传统文化，学习用过去时叙述故事（单元标题为占位，待正式版确认）",
       "sentences": [
         {
           "id": "g6b_u2_s1",
@@ -640,8 +640,8 @@
       "badgeTop": "U",
       "badgeBottom": "3",
       "accentHex": "#059669",
-      "title": "第三单元 过去与现在的变化",
-      "summary": "比较自己和生活方式的今昔变化，掌握比较级和时态对照",
+      "title": "Unit 3 Then and Now 过去与现在的变化",
+      "summary": "比较自己和生活方式的今昔变化，掌握比较级和时态对照（单元标题为占位，待正式版确认）",
       "sentences": [
         {
           "id": "g6b_u3_s1",
@@ -952,8 +952,8 @@
       "badgeTop": "U",
       "badgeBottom": "4",
       "accentHex": "#7C3AED",
-      "title": "第四单元 发明与通信的演变",
-      "summary": "认识重要发明和通信方式的变化，畅想未来发明并制订目标计划",
+      "title": "Unit 4 Inventions and Communication 发明与通信的演变",
+      "summary": "认识重要发明和通信方式的变化，畅想未来发明并制订目标计划（单元标题为占位，待正式版确认）",
       "sentences": [
         {
           "id": "g6b_u4_s1",
@@ -1264,8 +1264,8 @@
       "badgeTop": "R",
       "badgeBottom": "R",
       "accentHex": "#DC2626",
-      "title": "复习单元 毕业周（复习）",
-      "summary": "毕业周综合复习：回顾小学英语，表达感谢与告别，展望初中生活",
+      "title": "Revision Graduation Week 毕业周（复习）",
+      "summary": "毕业周综合复习：回顾小学英语，表达感谢与告别，展望初中生活（单元标题为占位，待正式版确认）",
       "sentences": [
         {
           "id": "g6b_r1_s1",

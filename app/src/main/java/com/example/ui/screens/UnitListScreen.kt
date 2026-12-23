@@ -74,6 +74,7 @@ import androidx.compose.ui.zIndex
 import com.example.data.CourseOverview
 import com.example.data.UnitItem
 import com.example.ui.components.HyperOsAmbientBackground
+import com.example.ui.glasmio.GlassStage
 import com.example.ui.i18n.LocalAppStrings
 import com.example.ui.isUnitUnlocked
 import com.example.ui.theme.EditorialSerifFamily
@@ -240,19 +241,21 @@ fun UnitListScreen(
     }
 
     with(sharedTransitionScope) {
-        Box(
+        GlassStage(
             modifier = modifier
                 .fillMaxSize()
                 .sharedBounds(
                     sharedContentState = rememberSharedContentState(key = "collection_card_${course.entity.id}"),
                     animatedVisibilityScope = animatedVisibilityScope,
                     resizeMode = SharedTransitionScope.ResizeMode.RemeasureToBounds
+                ),
+            background = {
+                HyperOsAmbientBackground(
+                    accentColor = accent,
+                    modifier = Modifier.fillMaxSize()
                 )
-        ) {
-            HyperOsAmbientBackground(
-                accentColor = accent,
-                modifier = Modifier.fillMaxSize()
-            )
+            }
+        ) { glassBackdrop ->
             Column(
                 modifier = Modifier
                     .fillMaxSize()
@@ -277,6 +280,7 @@ fun UnitListScreen(
                             onClick = onBack,
                             contentDescription = strings.back,
                             testTag = "unit_list_back_button",
+                            backdrop = glassBackdrop,
                             surfaceColor = extended.cardSurface
                         ) {
                             Icon(

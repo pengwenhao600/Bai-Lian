@@ -83,8 +83,7 @@ import com.example.ui.i18n.LocalAppStrings
 import com.example.ui.theme.EditorialSerifFamily
 import com.example.ui.theme.LocalBailianColors
 import com.example.ui.theme.parseAccentColor
-import com.kyant.backdrop.backdrops.layerBackdrop
-import com.kyant.backdrop.backdrops.rememberLayerBackdrop
+import com.example.ui.glasmio.GlassStage
 import kotlinx.coroutines.launch
 
 private data class MoZuiPromptItem(
@@ -270,15 +269,15 @@ fun MoZuiScreen(
         }
     }
 
-    val layerBackdrop = rememberLayerBackdrop()
-
-    Box(modifier = modifier.fillMaxSize()) {
-        HyperOsAmbientBackground(
-            accentColor = accent,
-            modifier = Modifier
-                .fillMaxSize()
-                .layerBackdrop(layerBackdrop)
-        )
+    GlassStage(
+        modifier = modifier.fillMaxSize(),
+        background = {
+            HyperOsAmbientBackground(
+                accentColor = accent,
+                modifier = Modifier.fillMaxSize()
+            )
+        }
+    ) { layerBackdrop ->
 
         Column(
             modifier = Modifier

@@ -1,18 +1,18 @@
 {
   "schemaVersion": 1,
   "id": "pep-g5b-2024",
-  "title": "五年级下册 · 人教版PEP（2024新版）",
+  "title": "五年级下册 · 人教版PEP",
   "subtitle": "2024新版同步课程：规则、社区、季节、家乡、出行与旅行计划",
   "author": "百练社区",
   "language": "en",
-  "version": "1.0.2",
+  "version": "1.0.1",
   "units": [
     {
       "id": "g5b_u1",
       "badgeTop": "U",
       "badgeBottom": "1",
       "accentHex": "#DC2626",
-      "title": "第一单元 遵守规则",
+      "title": "Unit 1 Following the rules 遵守规则",
       "summary": "认识公共场所标识，学会用 must、should 和 Don't 谈规则",
       "sentences": [
         {
@@ -324,7 +324,7 @@
       "badgeTop": "U",
       "badgeBottom": "2",
       "accentHex": "#059669",
-      "title": "第二单元 我们的社区",
+      "title": "Unit 2 Our community 我们的社区",
       "summary": "介绍社区场所和人物，学会问路和指路",
       "sentences": [
         {
@@ -636,7 +636,7 @@
       "badgeTop": "U",
       "badgeBottom": "3",
       "accentHex": "#D97706",
-      "title": "第三单元 不同季节的生活",
+      "title": "Unit 3 Life in different seasons 不同季节的生活",
       "summary": "谈论月份、季节、天气和节日，表达最喜欢的季节及原因",
       "sentences": [
         {
@@ -948,7 +948,7 @@
       "badgeTop": "U",
       "badgeBottom": "4",
       "accentHex": "#0A56A6",
-      "title": "第四单元 我的家乡",
+      "title": "Unit 4 My hometown 我的家乡",
       "summary": "介绍家乡的位置、特色和风景，学会用 be famous for 和 there be 描述地方",
       "sentences": [
         {
@@ -1260,7 +1260,7 @@
       "badgeTop": "U",
       "badgeBottom": "5",
       "accentHex": "#7C3AED",
-      "title": "第五单元 出行方式",
+      "title": "Unit 5 Travelling around 出行方式",
       "summary": "谈论日常出行和旅行交通方式，学会用 by + 交通工具和 on foot",
       "sentences": [
         {
@@ -1572,7 +1572,7 @@
       "badgeTop": "U",
       "badgeBottom": "6",
       "accentHex": "#0891B2",
-      "title": "第六单元 制订旅行计划",
+      "title": "Unit 6 Making a travel plan 制订旅行计划",
       "summary": "用 be going to 谈旅行计划，学会问去哪里、什么时候去、做什么",
       "sentences": [
         {
@@ -1884,7 +1884,7 @@
       "badgeTop": "R",
       "badgeBottom": "R",
       "accentHex": "#9333EA",
-      "title": "复习单元 中国之旅（复习）",
+      "title": "Revision Travelling in China 中国之旅（复习）",
       "summary": "综合复习全册：规则、社区、季节、家乡、出行与旅行计划",
       "sentences": [
         {

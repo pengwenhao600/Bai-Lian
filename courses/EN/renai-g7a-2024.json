@@ -1,18 +1,18 @@
 {
   "schemaVersion": 1,
   "id": "renai-g7a-2024",
-  "title": "七年级上册 · 仁爱版（2024新版）",
+  "title": "七年级上册 · 仁爱版",
   "subtitle": "2024新版同步课程：交朋友、家人、校园生活、自然与节日",
   "author": "百练社区",
   "language": "en",
-  "version": "1.0.2",
+  "version": "1.0.1",
   "units": [
     {
       "id": "g7a_u1",
       "badgeTop": "U",
       "badgeBottom": "1",
       "accentHex": "#F97316",
-      "title": "第一单元 让我们交朋友",
+      "title": "Unit 1 Let's Be Friends! 让我们交朋友",
       "summary": "问候与自我介绍，认识新朋友，学会描述朋友",
       "sentences": [
         {
@@ -328,7 +328,7 @@
       "badgeTop": "U",
       "badgeBottom": "2",
       "accentHex": "#0EA5E9",
-      "title": "第二单元 认识我的家人",
+      "title": "Unit 2 Meet My Family! 认识我的家人",
       "summary": "介绍家庭成员和职业，学会谈论家人日常",
       "sentences": [
         {
@@ -640,7 +640,7 @@
       "badgeTop": "U",
       "badgeBottom": "3",
       "accentHex": "#22C55E",
-      "title": "第三单元 我们多彩的校园生活",
+      "title": "Unit 3 Our Colorful School Life 我们多彩的校园生活",
       "summary": "谈论科目和课表，介绍校园设施，学会失物招领",
       "sentences": [
         {
@@ -952,7 +952,7 @@
       "badgeTop": "U",
       "badgeBottom": "4",
       "accentHex": "#EAB308",
-      "title": "第四单元 阳光下的乐趣",
+      "title": "Unit 4 Fun in the Sun! 阳光下的乐趣",
       "summary": "谈论四季与天气，描述正在进行的户外活动",
       "sentences": [
         {
@@ -1264,7 +1264,7 @@
       "badgeTop": "U",
       "badgeBottom": "5",
       "accentHex": "#16A34A",
-      "title": "第五单元 热爱大自然",
+      "title": "Unit 5 Love Mother Nature! 热爱大自然",
       "summary": "认识动植物与自然，学会用 can 谈能力，倡导保护自然",
       "sentences": [
         {
@@ -1576,7 +1576,7 @@
       "badgeTop": "U",
       "badgeBottom": "6",
       "accentHex": "#DC2626",
-      "title": "第六单元 庆祝重要的日子",
+      "title": "Unit 6 Celebrating the Big Days 庆祝重要的日子",
       "summary": "谈论中外节日和日期，辨析一般现在时与现在进行时",
       "sentences": [
         {

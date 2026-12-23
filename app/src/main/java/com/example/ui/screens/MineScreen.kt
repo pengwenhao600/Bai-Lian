@@ -1,5 +1,7 @@
 package com.example.ui.screens
 
+import androidx.compose.foundation.shape.RoundedCornerShape
+
 import androidx.compose.animation.animateColorAsState
 import androidx.compose.animation.core.Animatable
 import androidx.compose.animation.core.spring
@@ -52,8 +54,10 @@ import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
 import com.example.ai.SmartRecognitionConfig
+import com.example.ui.components.HyperOsAmbientBackground
 import com.example.ui.components.dockReservedPadding
 import com.example.ui.components.dockScrollEndPadding
+import com.example.ui.glasmio.GlassStage
 import com.example.ui.i18n.LocalAppStrings
 import com.example.ui.theme.LocalBailianColors
 import com.kyant.shapes.RoundedRectangle
@@ -76,146 +80,53 @@ fun MineScreen(
     bookmarkedCount: Int,
     notedCount: Int,
     smartConfig: SmartRecognitionConfig,
+    accentColor: Color,
     onOpenCourseLibrary: () -> Unit,
     onOpenSavedNotes: () -> Unit,
     onOpenSettings: () -> Unit,
     modifier: Modifier = Modifier
 ) {
     val strings = LocalAppStrings.current
-    val extended = LocalBailianColors.current
-
-    Column(
-        modifier = modifier
-            .fillMaxSize()
-            .statusBarsPadding()
-            .padding(bottom = dockReservedPadding(96.dp)),
-        horizontalAlignment = Alignment.CenterHorizontally
-    ) {
-        // Large title, left aligned, with the settings button on the same baseline.
-        Row(
-            modifier = Modifier
-                .fillMaxWidth()
-                .widthIn(max = 680.dp)
-                .padding(start = ScreenMargin + 4.dp, end = ScreenMargin, top = 8.dp, bottom = 4.dp),
-            verticalAlignment = Alignment.CenterVertically,
-            horizontalArrangement = Arrangement.SpaceBetween
-        ) {
-            Text(
-                text = strings.mineTitle,
-                fontSize = 34.sp,
-                letterSpacing = (-0.4).sp,
-                color = extended.inkPrimary,
-                fontWeight = FontWeight.Bold
-            )
-            FloatingCircleButton(
-                onClick = onOpenSettings,
-                contentDescription = strings.settingsTitle,
-                testTag = "mine_settings_button"
-            ) {
-                Icon(
-                    imageVector = Icons.Rounded.Settings,
-                    contentDescription = null,
-                    tint = extended.inkPrimary,
-                    modifier = Modifier.size(22.dp)
-                )
-            }
-        }
-
+    val ink = LocalBailianColors.current
+    Box(modifier.fillMaxSize()) {
+        HyperOsAmbientBackground(accentColor = accentColor, modifier = Modifier.fillMaxSize())
         Column(
-            modifier = Modifier
-                .weight(1f)
-                .fillMaxWidth()
-                .widthIn(max = 680.dp)
+            Modifier.fillMaxSize().statusBarsPadding().padding(bottom = dockReservedPadding(96.dp))
                 .verticalScroll(rememberScrollState())
-                .padding(
-                    start = ScreenMargin,
-                    end = ScreenMargin,
-                    top = 12.dp,
-                    bottom = 8.dp + dockScrollEndPadding()
-                ),
-            verticalArrangement = Arrangement.spacedBy(GroupGap)
+                .padding(start = 20.dp, end = 20.dp, top = 16.dp, bottom = 8.dp + dockScrollEndPadding()),
+            verticalArrangement = Arrangement.spacedBy(14.dp)
         ) {
+            Text(strings.mineTitle, fontSize = 34.sp, fontWeight = FontWeight.Bold, color = ink.inkPrimary)
             StaggerIn(index = 0) {
-                GroupCard {
-                    Row(Modifier.height(IntrinsicSize.Min)) {
-                        StatCell(
-                            icon = Icons.Rounded.CheckCircle,
-                            value = completedUnitCount.toString(),
-                            label = strings.statCompleted,
-                            modifier = Modifier.weight(1f)
-                        )
-                        VerticalHairline()
-                        StatCell(
-                            icon = Icons.AutoMirrored.Rounded.LibraryBooks,
-                            value = courseCount.toString(),
-                            label = strings.statCourses,
-                            modifier = Modifier.weight(1f)
-                        )
-                    }
-                    Hairline(start = 0.dp)
-                    Row(Modifier.height(IntrinsicSize.Min)) {
-                        StatCell(
-                            icon = Icons.Rounded.Bookmarks,
-                            value = bookmarkedCount.toString(),
-                            label = strings.statSaved,
-                            modifier = Modifier.weight(1f)
-                        )
-                        VerticalHairline()
-                        StatCell(
-                            icon = Icons.Rounded.EditNote,
-                            value = notedCount.toString(),
-                            label = strings.statNotes,
-                            modifier = Modifier.weight(1f)
-                        )
-                    }
+                Column(
+                    Modifier.fillMaxWidth().clip(RoundedCornerShape(28.dp)).background(accentColor).padding(24.dp)
+                ) {
+                    Text("百练", color = Color.White.copy(alpha = 0.8f), fontSize = 15.sp)
+                    Text("$completedUnitCount", color = Color.White, fontSize = 56.sp, fontWeight = FontWeight.Bold)
+                    Text(strings.statCompleted, color = Color.White.copy(alpha = 0.8f), fontSize = 14.sp)
                 }
             }
-
             StaggerIn(index = 1) {
-                GroupCard {
-                    MineRow(
-                        icon = Icons.AutoMirrored.Rounded.LibraryBooks,
-                        title = strings.courseLibrary,
-                        badge = "$courseCount ${strings.coursesUnitSuffix}",
-                        tileColor = extended.inkPrimary,
-                        onClick = onOpenCourseLibrary,
-                        testTag = "mine_course_library_row"
-                    )
-                    Hairline()
-                    MineRow(
-                        icon = Icons.Rounded.Bookmarks,
-                        title = strings.savedAndNotesTitle,
-                        badge = "${bookmarkedCount + notedCount}",
-                        tileColor = extended.inkPrimary,
-                        onClick = onOpenSavedNotes,
-                        testTag = "mine_saved_notes_row"
-                    )
-                    Hairline()
-                    MineRow(
-                        icon = Icons.Rounded.AutoAwesome,
-                        title = strings.smartRecognitionTitle,
-                        badge = if (smartConfig.activeModuleCount > 0) {
-                            "${smartConfig.activeModuleCount}${strings.configuredModulesSuffix}"
-                        } else {
-                            strings.notConfigured
-                        },
-                        tileColor = extended.inkPrimary,
-                        onClick = onOpenSettings,
-                        testTag = "mine_smart_recognition_row"
-                    )
+                Row(horizontalArrangement = Arrangement.spacedBy(10.dp)) {
+                    listOf(
+                        Triple(strings.statCourses, courseCount, onOpenCourseLibrary),
+                        Triple(strings.statSaved, bookmarkedCount, onOpenSavedNotes),
+                        Triple(strings.statNotes, notedCount, onOpenSavedNotes)
+                    ).forEach { (label, value, action) ->
+                        Column(
+                            Modifier.weight(1f).clip(RoundedCornerShape(22.dp)).background(ink.cardSurface)
+                                .clickable(onClick = action).padding(vertical = 18.dp),
+                            horizontalAlignment = Alignment.CenterHorizontally
+                        ) {
+                            Text("$value", fontSize = 24.sp, fontWeight = FontWeight.Bold, color = ink.inkPrimary)
+                            Text(label, fontSize = 12.sp, color = ink.inkSecondary)
+                        }
+                    }
                 }
             }
-
             StaggerIn(index = 2) {
                 GroupCard {
-                    MineRow(
-                        icon = Icons.Rounded.Settings,
-                        title = strings.settingsTitle,
-                        badge = null,
-                        tileColor = extended.inkSecondary,
-                        onClick = onOpenSettings,
-                        testTag = "mine_open_settings_row"
-                    )
+                    MineRow(Icons.Rounded.Settings, strings.settingsTitle, null, accentColor, onOpenSettings, "mine_settings")
                 }
             }
         }

@@ -53,6 +53,7 @@ import androidx.compose.ui.unit.dp
 import com.example.ai.SmartRecognitionConfig
 import com.example.settings.AppSettings
 import com.example.ui.components.HyperOsAmbientBackground
+import com.example.ui.glasmio.GlassStage
 import com.example.ui.i18n.LocalAppStrings
 import com.example.ui.theme.LocalBailianColors
 
@@ -110,11 +111,15 @@ fun SettingsScreen(
         SettingsSubPage.ABOUT -> strings.aboutTitle
     }
 
-    Box(modifier = modifier.fillMaxSize()) {
-        HyperOsAmbientBackground(
-            accentColor = if (extended.isMonochrome) extended.monoAccent else primary,
-            modifier = Modifier.fillMaxSize()
-        )
+    GlassStage(
+        modifier = modifier.fillMaxSize(),
+        background = {
+            HyperOsAmbientBackground(
+                accentColor = if (extended.isMonochrome) extended.monoAccent else primary,
+                modifier = Modifier.fillMaxSize()
+            )
+        }
+    ) { glassBackdrop ->
 
         Column(
             modifier = Modifier
@@ -135,6 +140,7 @@ fun SettingsScreen(
                     onClick = handleBack,
                     contentDescription = strings.back,
                     testTag = "settings_back_button",
+                    backdrop = glassBackdrop,
                     surfaceColor = extended.cardSurface
                 ) {
                     Icon(

@@ -10,7 +10,7 @@ android {
 
   defaultConfig {
     applicationId = "com.wxjxpp.bailian"
-    minSdk = 24
+    minSdk = 33  // Glasmio (liquid glass renderer) requires API 33+
     targetSdk = 37
     versionCode = 2
     versionName = "1.0.1-beta"
@@ -46,8 +46,8 @@ android {
     }
   }
   compileOptions {
-    sourceCompatibility = JavaVersion.VERSION_11
-    targetCompatibility = JavaVersion.VERSION_11
+    sourceCompatibility = JavaVersion.VERSION_21
+    targetCompatibility = JavaVersion.VERSION_21
   }
   buildFeatures {
     compose = true
@@ -81,6 +81,10 @@ dependencies {
   implementation(libs.logging.interceptor)
   implementation(libs.moshi.kotlin)
   implementation(libs.okhttp)
+  implementation(libs.glasmio.core)
+  implementation(libs.glasmio.glass)
+  implementation(libs.glasmio.ui)
+  implementation("io.github.neoruaa.glasmio:glasmio-icons:0.1.0")
   implementation(libs.kyant.backdrop)
   implementation(libs.kyant.shapes)
   implementation(libs.androidx.work.runtime.ktx)

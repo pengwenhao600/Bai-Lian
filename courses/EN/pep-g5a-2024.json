@@ -1,18 +1,18 @@
 {
   "schemaVersion": 1,
   "id": "pep-g5a-2024",
-  "title": "五年级上册 · 人教版PEP（2024新版）",
+  "title": "五年级上册 · 人教版PEP",
   "subtitle": "2024新版同步课程：朋友、情绪、学习与玩耍、健康习惯、食物与自然",
   "author": "百练社区",
   "language": "en",
-  "version": "1.0.2",
+  "version": "1.0.1",
   "units": [
     {
       "id": "g5a_u1",
       "badgeTop": "U",
       "badgeBottom": "1",
       "accentHex": "#F59E0B",
-      "title": "第一单元 不同的朋友",
+      "title": "Unit 1 Different friends 不同的朋友",
       "summary": "描述朋友的外貌、性格与特长，学会欣赏彼此的不同",
       "sentences": [
         {
@@ -324,7 +324,7 @@
       "badgeTop": "U",
       "badgeBottom": "2",
       "accentHex": "#EC4899",
-      "title": "第二单元 我的情绪",
+      "title": "Unit 2 My feelings 我的情绪",
       "summary": "表达喜怒哀乐，学会关心他人并给出建议",
       "sentences": [
         {
@@ -636,7 +636,7 @@
       "badgeTop": "U",
       "badgeBottom": "3",
       "accentHex": "#3B82F6",
-      "title": "第三单元 学习与玩耍",
+      "title": "Unit 3 Work and play 学习与玩耍",
       "summary": "谈论星期、科目与周末活动，平衡学习和玩耍",
       "sentences": [
         {
@@ -948,7 +948,7 @@
       "badgeTop": "U",
       "badgeBottom": "4",
       "accentHex": "#10B981",
-      "title": "第四单元 健康习惯",
+      "title": "Unit 4 Healthy habits 健康习惯",
       "summary": "养成保护眼睛、牙齿和身体的健康习惯",
       "sentences": [
         {
@@ -1260,7 +1260,7 @@
       "badgeTop": "U",
       "badgeBottom": "5",
       "accentHex": "#F97316",
-      "title": "第五单元 我们吃的食物",
+      "title": "Unit 5 Food we eat 我们吃的食物",
       "summary": "谈论食物与饮食，了解食物从哪里来",
       "sentences": [
         {
@@ -1572,7 +1572,7 @@
       "badgeTop": "U",
       "badgeBottom": "6",
       "accentHex": "#06B6D4",
-      "title": "第六单元 自然与我们",
+      "title": "Unit 6 Nature and us 自然与我们",
       "summary": "认识自然景观，学会在坏天气里保护自己",
       "sentences": [
         {
@@ -1884,7 +1884,7 @@
       "badgeTop": "R",
       "badgeBottom": "★",
       "accentHex": "#8B5CF6",
-      "title": "复习单元 新年联欢会（复习）",
+      "title": "Revision New Year's party 复习：新年联欢会",
       "summary": "在新年联欢会情境中综合复习全册语法与表达",
       "sentences": [
         {

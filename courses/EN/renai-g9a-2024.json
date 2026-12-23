@@ -1,18 +1,18 @@
 {
   "schemaVersion": 1,
   "id": "renai-g9a-2024",
-  "title": "九年级上册 · 仁爱版（2024新版）",
+  "title": "九年级上册 · 仁爱版",
   "subtitle": "2024新版同步课程：变化的世界、绿色地球、伟大想法、词语、科技与杰出人物",
   "author": "百练社区",
   "language": "en",
-  "version": "1.0.2",
+  "version": "1.0.1",
   "units": [
     {
       "id": "g9a_u1",
       "badgeTop": "U",
       "badgeBottom": "1",
       "accentHex": "#0F766E",
-      "title": "第一单元 变化的世界",
+      "title": "Unit 1 The Changing World 变化的世界",
       "summary": "谈论家乡与生活今昔变化，学会用现在完成时和 used to 描述改变",
       "sentences": [
         {
@@ -324,7 +324,7 @@
       "badgeTop": "U",
       "badgeBottom": "2",
       "accentHex": "#16A34A",
-      "title": "第二单元 更绿的地球，更好的家园",
+      "title": "Unit 2 Greener Planet, Better Home 更绿的地球，更好的家园",
       "summary": "谈论污染与环保、低碳生活，学会用 for/since 谈持续时间",
       "sentences": [
         {
@@ -636,7 +636,7 @@
       "badgeTop": "U",
       "badgeBottom": "3",
       "accentHex": "#7C3AED",
-      "title": "第三单元 伟大的想法",
+      "title": "Unit 3 Great Ideas 伟大的想法",
       "summary": "谈论发明与创新，学会用被动语态介绍发明的用途与材料",
       "sentences": [
         {
@@ -948,7 +948,7 @@
       "badgeTop": "U",
       "badgeBottom": "4",
       "accentHex": "#2563EB",
-      "title": "第四单元 词语的世界",
+      "title": "Unit 4 A World of Words 词语的世界",
       "summary": "谈论语言与词汇、跨文化交际，学会用定语从句修饰事物",
       "sentences": [
         {
@@ -1260,7 +1260,7 @@
       "badgeTop": "U",
       "badgeBottom": "5",
       "accentHex": "#0891B2",
-      "title": "第五单元 通往更美好世界之路",
+      "title": "Unit 5 Path to a Better World 通往更美好世界之路",
       "summary": "谈论科技如何改变生活，学会用将来时与情态动词的被动语态",
       "sentences": [
         {
@@ -1572,7 +1572,7 @@
       "badgeTop": "U",
       "badgeBottom": "6",
       "accentHex": "#DC2626",
-      "title": "第六单元 从平凡到杰出",
+      "title": "Unit 6 From Nobody to Somebody 从平凡到杰出",
       "summary": "谈论杰出人物与成长成才，学会用 who/whom/whose 定语从句介绍人物",
       "sentences": [
         {

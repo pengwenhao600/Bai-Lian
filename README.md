@@ -22,6 +22,10 @@
 
 社区课程以单文件 JSON 形式维护在本仓库的 [`courses/`](./courses) 目录下。贡献者通过 PR 修改 `courses/` 内的课程文件，合并后由 CI 自动构建发布。应用内置的默认订阅链接指向本仓库的课程目录，无需在应用内配置。
 
+## 玻璃效果（Glasmio）
+
+底栏「玻璃」样式与各页面顶部的圆形/胶囊按钮使用 [Glasmio](https://github.com/NEORUAA/Glasmio)（`io.github.neoruaa.glasmio:*:0.1.0`）的 `GlassSurface` 与 Regular Small 导航材质，比之前的 Kyant 透镜更薄。所有 Glasmio 调用集中在 `ui/glasmio/GlasmioBridge.kt` 与 `ui/glass/GlassDock.kt`。Glasmio 要求 Android 13（API 33）及以上，因此 `minSdk` 为 33。
+
 ## 技术栈
 
 - Kotlin + Jetpack Compose
